@@ -27,30 +27,27 @@ export default function Contact() {
   ];
 
   return (
-    <Section id="contact" index="06" title={t("sectionContact")}>
-      <p className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-fg text-balance md:text-4xl">
-        {t("contactHeadline")}
-      </p>
-      <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{t("contactBody")}</p>
+    <Section id="contact" index="05" title={t("sectionContact")}>
+      <p className="text-base text-muted">{t("contactText")}</p>
 
-      <div className="mt-10 flex flex-wrap items-stretch gap-3">
+      <div className="mt-6 flex flex-wrap items-stretch gap-3">
         <a
           href={`mailto:${socialLinks.email}`}
-          className="inline-flex h-11 items-center gap-2 rounded-md bg-fg px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+          className="inline-flex h-10 items-center gap-2 rounded-md bg-fg px-4 text-sm font-medium text-bg transition-opacity hover:opacity-85"
         >
-          <Mail size={16} aria-hidden /> {socialLinks.email}
+          <Mail size={15} aria-hidden /> {socialLinks.email}
         </a>
         <button
           type="button"
           onClick={copyEmail}
-          className="inline-flex h-11 items-center gap-2 rounded-md border border-line px-4 text-sm text-muted transition-colors hover:bg-surface hover:text-fg"
+          className="inline-flex h-10 items-center gap-2 rounded-md border border-line px-4 text-sm text-muted transition-colors hover:bg-surface hover:text-fg"
         >
           {copied ? <Check size={15} className="text-accent" aria-hidden /> : <Copy size={15} aria-hidden />}
           <span aria-live="polite">{copied ? t("copied") : t("copy")}</span>
         </button>
       </div>
 
-      <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+      <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
         {links.map((l) => (
           <li key={l.label}>
             <a

@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import Principles from "../components/Principles";
 import Experience from "../components/Experience";
 import Work from "../components/Work";
 import Architecture from "../components/Architecture";
@@ -15,7 +14,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Principles />
         <Experience />
         <Work />
         <Architecture />

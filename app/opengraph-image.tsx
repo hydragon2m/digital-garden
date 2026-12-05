@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { seoData } from "../portfolio";
 
-export const alt = "Do Quoc Huy — Senior Backend Engineer";
+export const alt = "Do Quoc Huy — Senior Software Engineer";
 
 export const size = {
   width: 1200,
@@ -28,22 +28,22 @@ export default function Image() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#71717a" }}>
           <span>{new URL(seoData.url).hostname}</span>
-          <span style={{ color: "#5eead4", letterSpacing: 4 }}>SENIOR BACKEND ENGINEER</span>
+          <span style={{ color: "#5eead4", letterSpacing: 4 }}>SENIOR SOFTWARE ENGINEER</span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <h1 style={{ margin: 0, fontSize: 96, lineHeight: 1, fontWeight: 800 }}>Do Quoc Huy</h1>
-          <p style={{ margin: 0, maxWidth: 960, fontSize: 40, lineHeight: 1.3, color: "#a1a1aa", fontWeight: 500 }}>
-            Designing backend systems that stay understandable and operable as scale and team grow.
+          <p style={{ margin: 0, maxWidth: 920, fontSize: 38, lineHeight: 1.35, color: "#a1a1aa", fontWeight: 500 }}>
+            Backend APIs, microservices, SSO (OAuth2/OIDC/SAML), and database optimization.
           </p>
         </div>
 
         <div style={{ display: "flex", gap: 18, fontSize: 26, color: "#d4d4d8" }}>
-          <span>Distributed systems</span>
+          <span>NestJS · Go</span>
           <span style={{ color: "#3f3f46" }}>/</span>
-          <span>Identity · SSO</span>
+          <span>gRPC · RabbitMQ</span>
           <span style={{ color: "#3f3f46" }}>/</span>
-          <span>Data consistency</span>
+          <span>PostgreSQL · Redis</span>
         </div>
       </div>
     ),

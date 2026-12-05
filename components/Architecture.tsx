@@ -57,9 +57,9 @@ export default function Architecture() {
   };
 
   return (
-    <Section id="architecture" index="04" title={t("sectionArchitecture")}>
-      <h3 className="text-2xl font-semibold tracking-tight text-fg">{architecture.title}</h3>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{architecture.intro}</p>
+    <Section id="architecture" index="03" title={t("sectionArchitecture")}>
+      <h3 className="text-lg font-semibold tracking-tight text-fg">{architecture.title}</h3>
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">{architecture.intro}</p>
 
       <div className="mt-8 overflow-hidden rounded-lg border border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
@@ -226,10 +226,10 @@ export default function Architecture() {
         </ol>
       </div>
 
-      <div className="mt-10">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">{t("tradeoffs")}</p>
-        <ul className="mt-4 space-y-2.5">
-          {architecture.tradeoffs.map((tr) => (
+      <div className="mt-8">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">{t("notes")}</p>
+        <ul className="mt-3 space-y-2">
+          {architecture.notes.map((tr) => (
             <li key={tr} className="relative pl-5 text-[15px] leading-relaxed text-fg/85">
               <span className="absolute left-0 top-[0.7em] h-px w-2.5 bg-subtle" aria-hidden />
               {tr}

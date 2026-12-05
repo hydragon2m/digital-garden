@@ -8,21 +8,21 @@ export const socialLinks: SocialLinks = {
 };
 
 export const seoData: SeoData = {
-  title: "Đỗ Quốc Huy — Senior Backend Engineer",
+  title: "Đỗ Quốc Huy — Senior Software Engineer",
   description:
-    "Senior Backend Engineer tập trung vào hệ thống phân tán, microservices, identity (SSO/OIDC/SAML) và độ tin cậy của dữ liệu.",
+    "Senior Software Engineer. Làm backend, microservices, SSO (OAuth2/OIDC/SAML) và tối ưu database.",
   author: "Đỗ Quốc Huy",
-  jobTitle: "Senior Backend Engineer",
+  jobTitle: "Senior Software Engineer",
   image: "/opengraph-image",
   url: (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://info.quochuy.xyz").replace(/\/$/, ""),
   keywords: [
     "Đỗ Quốc Huy",
     "Do Quoc Huy",
-    "Senior Backend Engineer",
-    "Distributed Systems",
-    "Microservices",
+    "Senior Software Engineer",
+    "Software Engineer",
+    "Backend",
     "NestJS",
     "Go",
-    "Single Sign-On SSO",
+    "SSO",
   ],
 };

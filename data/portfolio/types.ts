@@ -3,22 +3,9 @@ export type Language = "vi" | "en";
 export interface Profile {
   name: string;
   role: string;
-  headline: string;
-  summary: string;
+  bio: string;
   location: string;
   experienceLabel: string;
-  availability: string;
-  resumeLink?: string;
-}
-
-export interface Principle {
-  title: string;
-  desc: string;
-}
-
-export interface Impact {
-  value: string;
-  label: string;
 }
 
 export interface ExperienceType {
@@ -33,8 +20,7 @@ export interface ExperienceType {
 export interface ProjectType {
   name: string;
   summary: string;
-  problem: string;
-  decisions: string[];
+  points: string[];
   stack: string[];
   repo?: string;
   docs?: string;
@@ -52,9 +38,7 @@ export interface EducationType {
 }
 
 export interface ArchitectureStep {
-  /** Ids of nodes highlighted at this step */
   nodes: string[];
-  /** Ids of edges ("from-to") highlighted at this step */
   edges: string[];
   text: string;
   failure?: boolean;
@@ -62,8 +46,6 @@ export interface ArchitectureStep {
 
 export interface LocalizedPortfolioContent {
   profile: Profile;
-  impact: Impact[];
-  principles: Principle[];
   experience: ExperienceType[];
   projects: ProjectType[];
   skills: SkillGroup[];
@@ -73,7 +55,7 @@ export interface LocalizedPortfolioContent {
     intro: string;
     happyPath: ArchitectureStep[];
     failurePath: ArchitectureStep[];
-    tradeoffs: string[];
+    notes: string[];
   };
 }
 

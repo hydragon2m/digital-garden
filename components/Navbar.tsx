@@ -5,10 +5,10 @@ import { Moon, Sun } from "lucide-react";
 import { useLanguage } from "../app/LanguageContext";
 
 const links = [
-  { href: "#about", key: "navAbout" },
   { href: "#experience", key: "navExperience" },
   { href: "#work", key: "navWork" },
   { href: "#architecture", key: "navArchitecture" },
+  { href: "#skills", key: "navSkills" },
   { href: "#contact", key: "navContact" },
 ] as const;
 
