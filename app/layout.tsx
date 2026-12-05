@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import { Sora, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { seoData } from "../portfolio";
+import { seoData, socialLinks } from "../portfolio";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
+const mono = JetBrains_Mono({
+  variable: "--font-mono-jb",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -24,39 +24,22 @@ export const metadata: Metadata = {
   authors: [{ name: seoData.author }],
   keywords: seoData.keywords,
   icons: {
-    icon: [
-      { url: "/icon.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     title: seoData.title,
     description: seoData.description,
     url: "/",
     siteName: seoData.author,
     locale: "vi_VN",
-    type: "website",
-    images: [
-      {
-        url: seoData.image,
-        width: 1200,
-        height: 630,
-        alt: "Do Quoc Huy - Software Engineer portfolio",
-      },
-    ],
+    type: "profile",
   },
   twitter: {
     card: "summary_large_image",
     title: seoData.title,
     description: seoData.description,
-    images: [seoData.image],
   },
   robots: {
     index: true,
@@ -64,59 +47,54 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0d" },
+  ],
+};
+
+// Runs before first paint so the saved theme is applied without a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":true;document.documentElement.classList.toggle("dark",d);var l=localStorage.getItem("language");if(l==="en")document.documentElement.lang="en";}catch(e){document.documentElement.classList.add("dark");}})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
         "@id": `${seoData.url}/#website`,
-        "url": seoData.url,
-        "name": seoData.author,
-        "alternateName": ["Do Quoc Huy"],
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${seoData.url}/#webpage`,
-        "url": seoData.url,
-        "name": seoData.title,
-        "isPartOf": { "@id": `${seoData.url}/#website` },
+        url: seoData.url,
+        name: seoData.author,
+        alternateName: ["Do Quoc Huy"],
       },
       {
         "@type": "Person",
         "@id": `${seoData.url}/#person`,
-        "name": seoData.author,
-        "url": seoData.url,
-        "jobTitle": "Backend Developer",
-        "sameAs": [
-          "https://www.linkedin.com/in/itdqh",
-          "https://gitlab.com/DQH8391"
-        ]
-      }
-    ]
+        name: seoData.author,
+        alternateName: "Do Quoc Huy",
+        url: seoData.url,
+        jobTitle: seoData.jobTitle,
+        address: { "@type": "PostalAddress", addressLocality: "Hanoi", addressCountry: "VN" },
+        sameAs: [socialLinks.linkedin, socialLinks.gitlab],
+      },
+    ],
   };
 
   return (
-    <html
-      lang="vi"
-      className={`${sora.variable} ${plusJakartaSans.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col font-sans antialiased bg-white dark:bg-zinc-950">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+    <html lang="vi" className={`${inter.variable} ${mono.variable} dark`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen bg-bg text-fg font-sans antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
         <Analytics />
         <SpeedInsights />

@@ -1,158 +1,85 @@
 "use client";
 
 import React from "react";
-import { socialLinks } from "../portfolio";
 import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { socialLinks } from "../portfolio";
 import { useLanguage } from "../app/LanguageContext";
-import ScrollReveal from "./ScrollReveal";
 
 export default function Hero() {
   const { content, t } = useLanguage();
-  const { greetings } = content;
+  const { profile, impact } = content;
 
   return (
-    <section
-      id="top"
-      className="min-h-[100svh] bg-white dark:bg-zinc-950 flex items-start md:items-center py-16 md:py-24 scroll-mt-20 md:scroll-mt-24 border-b border-zinc-200 dark:border-zinc-800"
-    >
-      <div className="max-w-6xl mx-auto px-6 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-12 md:gap-24 items-start md:items-center pt-2 md:pt-0">
-
-          {/* Left — text block */}
-          <ScrollReveal className="flex flex-col items-center md:items-start gap-6 md:gap-8">
-
-            {/* Open to Work */}
-            <div className="flex items-center gap-2 w-fit mx-auto md:mx-0">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 tracking-wide uppercase">
-                {t("openToWork")}
-              </span>
-            </div>
-
-            {/* Responsive Name & Subtitle — Single visible H1 on page */}
-            <div className="flex flex-col gap-3 items-center md:items-start text-center md:text-left w-full">
-              <h1 className="max-w-[8ch] md:max-w-none text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-zinc-900 dark:text-white tracking-tight md:tracking-tighter leading-[0.95]">
-                {greetings.name}
-              </h1>
-              <p className="text-sm md:text-lg lg:text-xl text-zinc-500 dark:text-zinc-400 font-normal tracking-normal">
-                Software Engineer &middot; Backend Systems
-              </p>
-            </div>
-
-            {/* Mobile avatar + actions + copy */}
-            <div className="md:hidden flex flex-col items-center gap-4 pt-0">
-
-              <div className="w-40 h-40 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-800 transition-transform duration-500">
-                <Image
-                  src="/avatar.png"
-                  alt={greetings.name}
-                  width={160}
-                  height={160}
-                  className="w-full h-full object-cover"
-                  priority
-                />
-              </div>
-
-              <div className="flex flex-col items-center gap-3 w-full">
-                <div className="flex flex-row flex-wrap justify-center items-center gap-3 w-full">
-                  <a
-                    href="#contact"
-                    className="px-5 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium rounded-md hover:bg-zinc-700 dark:hover:bg-zinc-100 transition-colors active:scale-95 whitespace-nowrap"
-                  >
-                    {t("heroContact")}
-                  </a>
-                  <a
-                    href={socialLinks.gitlab || socialLinks.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-2.5 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-md hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95 whitespace-nowrap"
-                  >
-                    GitLab
-                  </a>
-                  {greetings.resumeLink ? (
-                    <a
-                      href={greetings.resumeLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-2.5 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-md hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95 whitespace-nowrap"
-                    >
-                      {t("heroResume")}
-                    </a>
-                  ) : null}
-                </div>
-
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 font-normal tracking-normal text-center">
-                  {t("heroDescription")}
-                </p>
-                <div className="flex flex-col gap-1 text-center pt-1">
-                  <p className="text-xs text-zinc-400 dark:text-zinc-500 font-sans">{t("heroLocation")}</p>
-                  <p className="text-xs text-zinc-400 dark:text-zinc-500 font-sans">{t("heroYearsExp")}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Bio */}
-            <p className="hidden md:block text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-lg">
-              {t("heroDescription")}
-            </p>
-
-            {/* Desktop CTAs */}
-            <div className="hidden md:flex flex-wrap items-center gap-4">
-              <a
-                href="#contact"
-                className="px-5 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium rounded-md hover:bg-zinc-700 dark:hover:bg-zinc-100 transition-colors active:scale-95"
-              >
-                {t("heroContact")}
-              </a>
-              <a
-                href={socialLinks.gitlab || socialLinks.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-md hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95"
-              >
-                GitLab
-              </a>
-              {greetings.resumeLink ? (
-                <a
-                  href={greetings.resumeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-md hover:border-zinc-900 dark:hover:border-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95"
-                >
-                  {t("heroResume")}
-                </a>
-              ) : null}
-            </div>
-
-          </ScrollReveal>
-
-          {/* Right — avatar block */}
-          <ScrollReveal delay={120} className="hidden md:flex flex-col items-center gap-6">
-            <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-800 transition-transform duration-500 hover:scale-105">
-              <Image
-                src="/avatar.png"
-                alt={greetings.name}
-                width={224}
-                height={224}
-                className="w-full h-full object-cover"
-                priority
-              />
-            </div>
-
-            {/* Meta info */}
-            <div className="flex flex-col gap-1 items-center text-center">
-              <p className="text-xs text-zinc-400 dark:text-zinc-500 font-sans">{t("heroLocation")}</p>
-              <p className="text-xs text-zinc-400 dark:text-zinc-500 font-sans">
-                {t("heroYearsExp")}
-              </p>
-            </div>
-          </ScrollReveal>
-
+    <section id="top" className="mx-auto max-w-5xl px-6 pb-20 pt-16 md:pb-28 md:pt-28">
+      <div className="flex items-center gap-4">
+        <Image
+          src="/avatar.png"
+          alt={profile.name}
+          width={56}
+          height={56}
+          priority
+          className="h-14 w-14 rounded-full border border-line object-cover"
+        />
+        <div>
+          <h1 className="text-base font-semibold text-fg">{profile.name}</h1>
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{profile.role}</p>
         </div>
       </div>
+
+      <p className="mt-10 max-w-3xl text-3xl font-semibold leading-[1.15] tracking-tight text-fg text-balance md:text-5xl">
+        {profile.headline}
+      </p>
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{profile.summary}</p>
+
+      <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+        <li className="flex items-center gap-1.5">
+          <MapPin size={14} aria-hidden /> {profile.location}
+        </li>
+        <li>{profile.experienceLabel}</li>
+        <li className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          {profile.availability}
+        </li>
+      </ul>
+
+      <div className="mt-10 flex flex-wrap gap-3">
+        <a
+          href={`mailto:${socialLinks.email}`}
+          className="inline-flex h-11 items-center gap-2 rounded-md bg-fg px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+        >
+          <Mail size={16} aria-hidden /> {t("emailMe")}
+        </a>
+        <a
+          href={socialLinks.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-11 items-center gap-1.5 rounded-md border border-line px-5 text-sm font-medium text-fg transition-colors hover:bg-surface"
+        >
+          LinkedIn <ArrowUpRight size={14} aria-hidden />
+        </a>
+        <a
+          href={socialLinks.gitlab}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-11 items-center gap-1.5 rounded-md border border-line px-5 text-sm font-medium text-fg transition-colors hover:bg-surface"
+        >
+          GitLab <ArrowUpRight size={14} aria-hidden />
+        </a>
+      </div>
+
+      <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
+        {impact.map((item) => (
+          <div key={item.label} className="bg-bg p-5">
+            <dt className="sr-only">{item.label}</dt>
+            <dd className="text-lg font-semibold tracking-tight text-fg md:text-xl">{item.value}</dd>
+            <dd className="mt-1 text-xs leading-snug text-muted">{item.label}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

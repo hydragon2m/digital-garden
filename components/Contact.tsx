@@ -1,77 +1,70 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import Section from "./Section";
 import { socialLinks } from "../portfolio";
 import { useLanguage } from "../app/LanguageContext";
-import SectionHeading from "./SectionHeading";
-import ScrollReveal from "./ScrollReveal";
 
 export default function Contact() {
-  const { content, t } = useLanguage();
-  const profile = content.contactFallback;
+  const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(socialLinks.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${socialLinks.email}`;
+    }
+  };
 
   const links = [
-    { label: "Email", href: socialLinks.email },
     { label: "LinkedIn", href: socialLinks.linkedin },
     { label: "GitLab", href: socialLinks.gitlab },
-    { label: "Twitter", href: socialLinks.twitter },
-  ].filter((l) => l.href);
+    { label: socialLinks.phone, href: `tel:${socialLinks.phone.replace(/\s/g, "")}` },
+  ];
 
   return (
-    <section
-      id="contact"
-      className="pt-16 pb-20 md:pt-20 md:pb-24 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 scroll-mt-20 md:scroll-mt-24"
-    >
-      <div className="max-w-6xl mx-auto px-6">
-        <SectionHeading title={t("contactTitle")} />
+    <Section id="contact" index="06" title={t("sectionContact")}>
+      <p className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-fg text-balance md:text-4xl">
+        {t("contactHeadline")}
+      </p>
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{t("contactBody")}</p>
 
-        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start" delay={60}>
-
-          {/* Left — headline */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            {/* Open to Work inline */}
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">
-                {t("openToWorkLong")}
-              </span>
-            </div>
-
-            <h3 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white tracking-tight leading-tight">
-              {t("contactHeadline")}
-            </h3>
-
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-md">
-              {profile.bio}
-              {profile.location && (
-                <span className="block mt-1 text-zinc-400 dark:text-zinc-500">
-                  {profile.location}
-                </span>
-              )}
-            </p>
-          </div>
-
-          {/* Right — links */}
-          <div className="lg:col-span-5 flex flex-col gap-0 divide-y divide-zinc-200 dark:divide-zinc-800">
-            {links.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                target={label === "Email" ? undefined : "_blank"}
-                rel={label === "Email" ? undefined : "noopener noreferrer"}
-                className="flex items-center justify-between py-4 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors group"
-              >
-                <span>{label}</span>
-                <span className="text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors text-xs">↗</span>
-              </a>
-            ))}
-          </div>
-
-        </ScrollReveal>
+      <div className="mt-10 flex flex-wrap items-stretch gap-3">
+        <a
+          href={`mailto:${socialLinks.email}`}
+          className="inline-flex h-11 items-center gap-2 rounded-md bg-fg px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+        >
+          <Mail size={16} aria-hidden /> {socialLinks.email}
+        </a>
+        <button
+          type="button"
+          onClick={copyEmail}
+          className="inline-flex h-11 items-center gap-2 rounded-md border border-line px-4 text-sm text-muted transition-colors hover:bg-surface hover:text-fg"
+        >
+          {copied ? <Check size={15} className="text-accent" aria-hidden /> : <Copy size={15} aria-hidden />}
+          <span aria-live="polite">{copied ? t("copied") : t("copy")}</span>
+        </button>
       </div>
-    </section>
+
+      <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+        {links.map((l) => (
+          <li key={l.label}>
+            <a
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-accent"
+            >
+              {l.label}
+              {l.href.startsWith("http") && <ArrowUpRight size={14} aria-hidden />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
