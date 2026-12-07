@@ -29,7 +29,6 @@ const edges: [string, string][] = [
   ["saga", "payment"],
 ];
 
-/** Point where the segment from a's center toward b's center exits a's box (plus a small gap). */
 function clip(a: { x: number; y: number }, b: { x: number; y: number }, gap = 6) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
@@ -57,13 +56,15 @@ export default function Architecture() {
   };
 
   return (
-    <Section id="architecture" index="03" title={t("sectionArchitecture")}>
-      <h3 className="text-lg font-semibold tracking-tight text-fg">{architecture.title}</h3>
-      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">{architecture.intro}</p>
+    <Section id="architecture" title={t("sectionArchitecture")}>
+      <div className="mb-4">
+        <h3 className="text-base font-semibold tracking-tight text-fg">{architecture.title}</h3>
+        <p className="mt-1 text-sm text-muted">{architecture.intro}</p>
+      </div>
 
-      <div className="mt-8 overflow-hidden rounded-lg border border-line bg-surface">
+      <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <div role="tablist" className="flex gap-1 rounded-md bg-bg p-1">
+          <div role="tablist" className="flex gap-1 rounded-lg bg-bg p-1">
             {(["happy", "failure"] as const).map((m) => (
               <button
                 key={m}
@@ -71,7 +72,7 @@ export default function Architecture() {
                 type="button"
                 aria-selected={mode === m}
                 onClick={() => switchMode(m)}
-                className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                   mode === m ? "bg-surface text-fg shadow-sm" : "text-muted hover:text-fg"
                 }`}
               >
@@ -79,6 +80,7 @@ export default function Architecture() {
               </button>
             ))}
           </div>
+
           <div className="flex items-center gap-1">
             <span className="mr-2 font-mono text-xs text-subtle">
               {t("step")} {step + 1}/{steps.length}
@@ -114,10 +116,10 @@ export default function Architecture() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto bg-bg/40">
           <svg
             viewBox="0 0 800 392"
-            className="block min-w-[640px] w-full"
+            className="block w-full min-w-[560px]"
             role="img"
             aria-label={architecture.title}
           >
@@ -163,14 +165,14 @@ export default function Architecture() {
             {Object.entries(nodes).map(([id, n]) => {
               const on = activeNodes.has(id);
               return (
-                <g key={id} style={{ transition: "opacity 200ms" }} opacity={on ? 1 : 0.55}>
+                <g key={id} style={{ transition: "opacity 200ms" }} opacity={on ? 1 : 0.48}>
                   <rect
                     x={n.x - W / 2}
                     y={n.y - H / 2}
                     width={W}
                     height={H}
-                    rx={8}
-                    fill="var(--bg)"
+                    rx={10}
+                    fill="var(--surface)"
                     stroke={on ? tone : "var(--line)"}
                     strokeWidth={on ? 1.75 : 1}
                   />
@@ -201,15 +203,15 @@ export default function Architecture() {
           </svg>
         </div>
 
-        <ol className="border-t border-line">
+        <ol className="divide-y divide-line/60 border-t border-line">
           {steps.map((s, i) => (
             <li key={`${mode}-${i}`}>
               <button
                 type="button"
                 onClick={() => setStep(i)}
                 aria-current={i === step ? "step" : undefined}
-                className={`flex w-full gap-4 px-5 py-3 text-left text-sm leading-relaxed transition-colors ${
-                  i === step ? "bg-bg text-fg" : "text-muted hover:text-fg"
+                className={`flex w-full gap-3.5 px-4 py-2.5 text-left text-sm leading-relaxed transition-colors ${
+                  i === step ? "bg-bg/80 text-fg" : "text-muted hover:text-fg"
                 }`}
               >
                 <span
@@ -226,12 +228,12 @@ export default function Architecture() {
         </ol>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">{t("notes")}</p>
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-2.5 space-y-1.5">
           {architecture.notes.map((tr) => (
-            <li key={tr} className="relative pl-5 text-[15px] leading-relaxed text-fg/85">
-              <span className="absolute left-0 top-[0.7em] h-px w-2.5 bg-subtle" aria-hidden />
+            <li key={tr} className="relative pl-4 text-sm leading-relaxed text-muted">
+              <span className="absolute left-0 top-[0.65em] h-1 w-1 rounded-full bg-subtle" aria-hidden />
               {tr}
             </li>
           ))}

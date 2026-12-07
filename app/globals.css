@@ -3,25 +3,35 @@
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fafaf9;
-  --fg: #18181b;
-  --muted: #71717a;
-  --subtle: #a1a1aa;
-  --line: #e4e4e7;
+  --bg: #f8f7f4;
+  --fg: #141518;
+  --muted: #5c606a;
+  --subtle: #8a8f9a;
+  --line: #e6e4de;
   --surface: #ffffff;
-  --accent: #0f766e;
-  --danger: #b91c1c;
+  --surface-hover: rgba(255, 255, 255, 0.85);
+  --pill-bg: rgba(13, 148, 136, 0.08);
+  --pill-fg: #0f766e;
+  --accent: #0d9488;
+  --danger: #dc2626;
+  --spotlight: rgba(13, 148, 136, 0.055);
+  --card-shadow: 0 1px 2px rgba(20, 21, 24, 0.04), 0 8px 24px -12px rgba(20, 21, 24, 0.08);
 }
 
 .dark {
-  --bg: #0c0c0d;
-  --fg: #ededee;
-  --muted: #a1a1aa;
-  --subtle: #71717a;
-  --line: #232326;
-  --surface: #131315;
-  --accent: #5eead4;
+  --bg: #0b0c0e;
+  --fg: #eceef2;
+  --muted: #949ba8;
+  --subtle: #646b78;
+  --line: rgba(255, 255, 255, 0.08);
+  --surface: #121418;
+  --surface-hover: rgba(255, 255, 255, 0.035);
+  --pill-bg: rgba(45, 212, 191, 0.09);
+  --pill-fg: #5eead4;
+  --accent: #2dd4bf;
   --danger: #f87171;
+  --spotlight: rgba(45, 212, 191, 0.06);
+  --card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 10px 30px -15px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {
@@ -31,9 +41,13 @@
   --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-pill-bg: var(--pill-bg);
+  --color-pill-fg: var(--pill-fg);
   --color-accent: var(--accent);
   --color-danger: var(--danger);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -48,18 +62,35 @@ html.dark {
 }
 
 body {
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--accent) 30%, transparent);
+  background: color-mix(in oklab, var(--accent) 26%, transparent);
 }
 
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+
+/* Layered card hover surface */
+.interactive-card {
+  position: relative;
+  border-radius: 0.75rem;
+  transition: background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+
+.interactive-card:hover {
+  background-color: var(--surface-hover);
+  box-shadow: var(--card-shadow);
+}
+
+/* Subtle top ambient sheen */
+.ambient-top {
+  background: radial-gradient(60% 45% at 50% 0%, var(--spotlight), transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {
